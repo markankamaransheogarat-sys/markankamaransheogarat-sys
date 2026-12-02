@@ -118,22 +118,23 @@
     <ul>
       <li>
         <strong>Languages &amp; Runtimes</strong>: Rust (Tokio, Axum, DashMap,
-        Soroban SDK, Tree-sitter), Go (<code>pgx</code>, <code>net/http</code>,
-        zero-alloc concurrency), Python (FastAPI, raw <code>asyncpg</code>),
-        TypeScript / Node.js / React.
+        Tree-sitter), Go (<code>pgx</code>, <code>net/http</code>, zero-alloc),
+        Python (FastAPI, SQLAlchemy 2.0, raw <code>asyncpg</code>), Elixir / OTP
+        (BEAM internals, ETS, <code>mix release</code>), TypeScript / React.
       </li>
       <li>
-        <strong>Infrastructure &amp; Data</strong>: PostgreSQL (<code
-          >FOR UPDATE SKIP LOCKED</code
-        >, Haversine SQL), ClickHouse (<code>ReplacingMergeTree</code>), Docker
-        (distroless multi-stage), Prometheus, GitHub Actions CI/CD, Vulkan /
-        SPIR-V tooling.
+        <strong>Infrastructure, Cloud &amp; Data</strong>: AWS (VPC, EKS, RDS,
+        S3, IAM, Terraform), Kubernetes / Helm, Rancher (Fleet, RKE2/k3s),
+        Ansible, Nginx, Docker, Jenkins / Bamboo / GitHub Actions, Git &amp;
+        Mercurial (<code>hg</code>), PostgreSQL (<code>SKIP LOCKED</code>,
+        PgBouncer), MySQL 8.0 (InnoDB, GTID), ClickHouse, Redis Pub/Sub,
+        Prometheus.
       </li>
       <li>
-        <strong>AI &amp; Security</strong>: L1/L2 semantic caching (SHA-256 +
-        SimHash-64 + Sparse Cosine), SSE stream teeing, MCP firewalls,
-        prompt-injection WAF, outbound PII/secret redaction, AST supply-chain
-        analysis (SARIF 2.1.0).
+        <strong>AI, Auth &amp; Security</strong>: L1/L2 semantic caching
+        (SHA-256 + SimHash-64 + Sparse Cosine), MCP firewalls, prompt-injection
+        WAF, AD/LDAPS, SAML 2.0 (XXE/XSW defense), Kerberos SPNEGO, AST
+        supply-chain analysis (SARIF 2.1.0).
       </li>
     </ul>
 
@@ -232,8 +233,41 @@
     </ul>
 
     <h3>
-      <strong>Go High-Concurrency Infra &amp; Geo/Quant Systems</strong>
-      <span class="meta">· Go, Rust, Python, PostgreSQL, ClickHouse</span>
+      <strong
+        >BEAM, Cloud Infra, Enterprise SSO &amp; DBA (<code>beam-pulse</code>,
+        <code>forge-platform-infra</code>, <code>gatekeeper-sso</code>,
+        <code>db-warden</code>)</strong
+      >
+    </h3>
+    <ul>
+      <li>
+        <strong><code>beam-pulse</code></strong> (Elixir / OTP): Fault-tolerant
+        event router &amp; lock-free ETS rate limiter
+        (<code>DynamicSupervisor</code>, zero-copy <code>ProcBin</code> refc
+        diagnostics, ERTS scheduler/reduction <code>/metrics</code>,
+        <code>mix release</code> in Alpine/K8s,
+        <strong>89,497 events/s</strong>).
+      </li>
+      <li>
+        <strong><code>forge-platform-infra</code></strong> (Terraform AWS,
+        Ansible, Helm/K8s, Rancher Fleet/RKE2, Nginx, Jenkins/Bamboo):
+        End-to-end IaC deploying VPC/EKS/RDS/S3, hardened Linux/Nginx/k3s nodes,
+        PostgreSQL/MySQL StatefulSets, and multi-stage CI/CD pipelines.
+      </li>
+      <li>
+        <strong
+          ><code>gatekeeper-sso</code>, <code>db-warden</code> &amp;
+          <code>vcs-drift</code></strong
+        >: Zero-Trust Nginx <code>auth_request</code> bridge (RFC 4511 AD/LDAPS,
+        XSW-hardened SAML 2.0, Kerberos SPNEGO), PostgreSQL/MySQL lock-tree
+        forensics &amp; AES-256-GCM S3 restore drills, and
+        <code>hg ↔ git</code> mirror auditor.
+      </li>
+    </ul>
+
+    <h3>
+      <strong>Go &amp; Python High-Concurrency Backends</strong>
+      <span class="meta">· Go, Python, PostgreSQL, ClickHouse</span>
     </h3>
     <ul>
       <li>
@@ -248,10 +282,11 @@
       </li>
       <li>
         <strong
-          ><code>synapse-chat-core</code> &amp;
+          ><code>optiforge</code> &amp;
           <code>market-columnar-engine</code></strong
-        >: CRDT broker (RFC 2026-SYN-01, <strong>145k msg/s</strong>,
-        <code>6.88 µs</code>) and raw <code>asyncpg</code> + ClickHouse pipeline
+        >
+        (Python): Enterprise FastAPI/PostgreSQL 16/Redis Pub/Sub planning
+        platform (78 tests) and raw <code>asyncpg</code> + ClickHouse pipeline
         (<strong>1.56M ord/s</strong>).
       </li>
     </ul>

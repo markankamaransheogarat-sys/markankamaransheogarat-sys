@@ -88,6 +88,10 @@
   - **[`dispatch-geo-rails`](https://github.com/markankamaransheogarat-sys/dispatch-geo-rails)** `v0.1.0` — Geospatial freight corridor matching (raw Haversine SQL, Redis + Sidekiq, deadlock-safe locking).
 - **[`geo-dmp-engine`](https://github.com/markankamaransheogarat-sys/geo-dmp-engine)** `[Python · FastAPI · Raw asyncpg · PostgreSQL]`  
   OOH/Indoor geo-audience DMP measurement engine using raw `asyncpg` and PostgreSQL Haversine SQL for sub-second OTS/Reach/Frequency analytics.
+- **[`beam-pulse`](https://github.com/markankamaransheogarat-sys/beam-pulse)** `[Elixir · OTP · BEAM Internals · mix release · Kubernetes]`  
+  Fault-tolerant distributed event router, lock-free ETS rate limiter, and live ERTS/BEAM telemetry plane (`DynamicSupervisor` + `Registry`, `ProcBin` zero-copy refc diagnostics, scheduler run-queue/reductions `/metrics`, **89,497 events/s** on 2 schedulers).
+- **[`optiforge`](https://github.com/markankamaransheogarat-sys/optiforge)** `[Python · FastAPI · PostgreSQL 16 · Redis Pub/Sub · Rust PyO3 · HiGHS MILP]`  
+  Enterprise EPM/IBP & APS planning platform with SQL/REST/1C OData connectors, Redis Pub/Sub event bus, Prometheus `/metrics`, S3/MinIO object store, and 78 automated tests.
 - **[`synapse-chat-core`](https://github.com/markankamaransheogarat-sys/synapse-chat-core)** `[Rust · Tokio · Kotlin Coroutines · RFC 2026-SYN-01]`  
   High-concurrency distributed chat broker & offline-first CRDT state synchronization engine (Wildberries & Windi architecture).
   - **Broker Throughput**: Benchmarked at **145,294 msg/sec** with **6.88 µs** routing latency on pure Tokio channels.
@@ -123,7 +127,15 @@
 - **[`bybit-smart-piggybank`](https://github.com/markankamaransheogarat-sys/bybit-smart-piggybank)** & **[`crypto-pulse-mcp`](https://github.com/markankamaransheogarat-sys/crypto-pulse-mcp)**  
   Automated quant risk-harvesting engines with Bollinger dip-buying guards, live order book feeds, and MCP plugins for Claude.
 
-### 4. Zero-Trust Security, Tactical Mesh & DPI Circumvention
+### 4. Zero-Trust Security, Cloud Infrastructure, DBA & Tactical Mesh
+- **[`forge-platform-infra`](https://github.com/markankamaransheogarat-sys/forge-platform-infra)** `[Terraform AWS · Kubernetes · Helm · Rancher Fleet/RKE2 · Ansible · Nginx · Jenkins/Bamboo]`  
+  Production IaC & GitOps blueprint provisioning AWS VPC/EKS/RDS (PostgreSQL 16 + MySQL 8.0)/S3, Ansible node hardening & K3s/Rancher bootstrap, Helm StatefulSets/HPA/PDB/NetworkPolicy, Nginx SSE edge routing, and Jenkins Shared Library + Bamboo YAML pipelines.
+- **[`gatekeeper-sso`](https://github.com/markankamaransheogarat-sys/gatekeeper-sso)** `[Python · FastAPI · LDAPS/AD BER · SAML 2.0 · Kerberos SPNEGO]`  
+  Zero-Trust enterprise auth bridge for Nginx `auth_request` featuring an RFC 4511 BER LDAP/AD client with recursive `memberOf` RBAC, SAML 2.0 SP hardened against XXE/XSW/replay attacks, Kerberos SPNEGO ticket validation, and an OpenLDAP + KDC + Keycloak Docker lab.
+- **[`db-warden`](https://github.com/markankamaransheogarat-sys/db-warden)** `[PostgreSQL 16 · MySQL 8.0 · AES-256-GCM S3 · PgBouncer · Prometheus]`  
+  DBA forensics & disaster-recovery toolkit: root-blocker lock trees (`pg_blocking_pids`, `data_lock_waits`), XID wraparound & slow-digest audits, AES-256-GCM encrypted S3 backups with automated sandbox restore drills, and PgBouncer/InnoDB production tuning.
+- **[`vcs-drift`](https://github.com/markankamaransheogarat-sys/vcs-drift)** `[Mercurial hg · Git · Revsets · CI Guard]`  
+  Dual-VCS mirror parity auditor & revset history scanner detecting branch/bookmark/tag drift, leaked credentials, and oversized binary blobs across Mercurial and Git.
 - **[`dep-xray`](https://github.com/markankamaransheogarat-sys/dep-xray)** `v0.2.0` `[Rust · Tree-sitter AST · #![forbid(unsafe_code)] · SARIF 2.1.0]`  
   Behavioral AST diff analyzer for dependency updates (`Cargo.lock`, `package-lock.json`, `pnpm-lock.yaml`).
   - **Targeted Supply-Chain Inspection**: Concurrently fetches only updated/added tarballs from `crates.io` and `npmjs.org`, diffing actual source code and running `tree-sitter` AST behavioral analysis (Rust, JS, TS, TSX) exclusively on added/modified nodes.
@@ -191,9 +203,10 @@ Run these engines directly in your browser without installation:
 
 | Area | Technologies & Primitives |
 | :--- | :--- |
-| **Systems & High-Load** | Rust (Tokio, Actix, Rayon, Serde, `bytes`), C/C++, WebAssembly, Linux (`eBPF`, RAW sockets, `systemd`) |
-| **Distributed & Messaging** | Orca Continuous Batching, PagedAttention, CRDT (Vector Clocks, LWW-Set, PN-Counter), SSE, gRPC |
-| **Databases & Storage** | ClickHouse (`ReplacingMergeTree`, `SummingMergeTree`, Materialized Views), PostgreSQL (Raw SQL, BRIN, Range Partitions) |
+| **Systems & High-Load** | Rust (Tokio, Actix, Rayon, Serde, `bytes`), Elixir / OTP (BEAM schedulers, ETS, `mix release`), Go, C/C++, WebAssembly, Linux (`eBPF`, `sysctl`, `systemd`) |
+| **Cloud, K8s & CI/CD** | AWS (VPC, EKS, RDS, S3, IAM), Kubernetes, Helm, Rancher (Fleet, RKE2, k3s), Ansible, Nginx, Docker, Jenkins, Bamboo, GitHub Actions, Git & Mercurial (`hg`) |
+| **Distributed & Messaging** | Orca Continuous Batching, PagedAttention, CRDT (Vector Clocks, LWW-Set, PN-Counter), Redis Pub/Sub, SSE, gRPC |
+| **Databases & Auth** | PostgreSQL (`SKIP LOCKED`, PgBouncer, PITR), MySQL 8.0 (InnoDB, GTID binlog), ClickHouse (`ReplacingMergeTree`), Active Directory/LDAP, SAML 2.0, Kerberos SPNEGO |
 | **AI & Inference** | BM25Okapi, Dense Embedding Vector Math, Reciprocal Rank Fusion, Cross-Encoder Reranking, Semantic Cache |
 | **Networks & Protocols** | QUIC / HTTP/3, WebSocket, TCP Mid-SNI Segmentation, Ultrasonic FSK Audio, Bluetooth Low Energy (BLE) |
 

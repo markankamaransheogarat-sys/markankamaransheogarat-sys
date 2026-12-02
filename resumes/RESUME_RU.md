@@ -10,9 +10,9 @@
 ---
 
 ## КЛЮЧЕВОЙ СТЕК
-- **Языки и рантаймы**: Rust (Tokio, Axum, DashMap, Soroban SDK, Tree-sitter), Go (`pgx`, `net/http`, zero-alloc), Python (FastAPI, `asyncpg`, ClickHouse), TypeScript / Node.js / React.
-- **Хранилища и брокеры**: PostgreSQL (`FOR UPDATE SKIP LOCKED`, Haversine SQL), ClickHouse (`ReplacingMergeTree`, `SummingMergeTree`), SQLite, WebSockets / SSE.
-- **Инфраструктура и AppSec**: Docker (distroless multi-stage), GitHub Actions CI/CD, Prometheus, WAF/SSRF/PII защита, анализ цепочек поставок (AST + SARIF 2.1.0).
+- **Языки и рантаймы**: Rust (Tokio, Axum, DashMap, Tree-sitter), Go (`pgx`, `net/http`, zero-alloc), Python (FastAPI, SQLAlchemy 2.0, `asyncpg`), Elixir/OTP (BEAM, ETS, `DynamicSupervisor`, `mix release`), TypeScript / React.
+- **Хранилища, брокеры и SSO**: PostgreSQL (`SKIP LOCKED`, `pg_stat_statements`, PgBouncer), MySQL 8.0 (InnoDB, GTID), ClickHouse (`ReplacingMergeTree`), Redis Pub/Sub, Active Directory / LDAPS, SAML 2.0, Kerberos SPNEGO.
+- **Инфраструктура, Cloud и AppSec**: Linux, AWS (VPC, EKS, RDS, S3, IAM, Terraform), Kubernetes / Helm, Rancher (Fleet, RKE2/k3s), Ansible, Nginx, Docker, Jenkins / Bamboo / GitHub Actions, Git & Mercurial (`hg`), Prometheus, AST/SARIF 2.1.0.
 
 ---
 
@@ -23,7 +23,13 @@
 - **`market-columnar-engine`** *(Python, raw asyncpg, ClickHouse)*: Колоночный конвейер приёма и аналитики маркетплейс-заказов без ORM на параметризованном SQL + `ReplacingMergeTree`/`SummingMergeTree` — скорость загрузки **1,563,986 ord/s**.
 - **`go-outbox-dispatcher`** *(Go, pgx, Prometheus)*: Транзакционный outbox-диспетчер вебхуков на `FOR UPDATE SKIP LOCKED` с per-host circuit breaker и экспоненциальным backoff.
 - **`go-sse-gateway`** *(Go)*: Zero-alloc SSE/HTTP reverse proxy с 64-шардовым token-bucket rate limiter и атомарным failover апстримов.
-- **`geo-dmp-engine`** *(Python, FastAPI, asyncpg, PostgreSQL)*: Движок гео-аудиторной OOH/Indoor аналитики (OTS, Reach, Frequency) на сыром `asyncpg` и Haversine SQL (CI с PostgreSQL 16).
+- **`geo-dmp-engine`** & **`optiforge`** *(Python, FastAPI, asyncpg, PostgreSQL 16, Redis Pub/Sub)*: OOH/Indoor гео-аналитика (`Haversine` SQL) и enterprise EPM/APS-платформа планирования (SQL/REST/1С интеграции, Redis Pub/Sub, S3, Prometheus, 78 автотестов).
+- **`beam-pulse`** *(Elixir, OTP, BEAM)*: Отказоустойчивый роутер событий и lock-free ETS rate limiter (`DynamicSupervisor`, zero-copy `ProcBin` refc-диагностика, ERTS schedulers/reductions `/metrics`, `mix release`, **89,497 events/s**).
+
+### **2. Облачная инфраструктура, K8s / Rancher, SSO и DBA**
+- **`forge-platform-infra`** *(AWS Terraform, Ansible, Helm/K8s, Rancher Fleet/RKE2, Nginx, Jenkins/Bamboo)*: Полный IaC-стек (VPC, EKS, RDS Postgres/MySQL, S3), Ansible-роли (hardening, Docker, Nginx edge SSE, k3s), Helm StatefulSets/HPA/NetworkPolicy, Jenkins Shared Library и Bamboo specs.
+- **`gatekeeper-sso`** *(Python, FastAPI, LDAPS, SAML 2.0, Kerberos SPNEGO)*: Zero-Trust auth-мост для Nginx `auth_request` — RFC 4511 BER LDAP/AD-клиент (маппинг `memberOf` → RBAC), SAML 2.0 с защитой от XXE/XSW/replay и валидация Kerberos `Negotiate`.
+- **`db-warden`** & **`vcs-drift`**: DBA-диагностика блокировок/бэкапов PostgreSQL и MySQL 8.0 (AES-256-GCM в S3 + verify-restore прогон) и аудитор зеркал/истории `Mercurial (hg) ↔ Git`.
 
 ### **2. AI-инфраструктура и снижение стоимости LLM API**
 - **`aegis-llm-gateway` `v0.2.0`** *(Rust, Tokio, Axum)* · [Live-витрина и ROI-калькулятор](https://markankamaransheogarat-sys.github.io/aegis-llm-gateway/):

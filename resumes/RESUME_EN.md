@@ -10,9 +10,9 @@ Staff-level Systems & AI Infrastructure Engineer specializing in **Rust (`#![for
 ---
 
 ## CORE TECHNICAL SKILLS
-- **Languages**: Rust (Tokio, Axum, DashMap, Soroban SDK, Tree-sitter), Go (`pgx`, net/http, zero-alloc concurrency), Python (FastAPI, raw `asyncpg`), TypeScript / Node.js / React.
-- **Infrastructure & Data**: PostgreSQL (`SKIP LOCKED`, Haversine SQL), ClickHouse (`ReplacingMergeTree`), Docker (distroless multi-stage), Prometheus, GitHub Actions CI/CD, Vulkan / SPIR-V tooling.
-- **AI & Security**: L1/L2 semantic caching (SHA-256 + SimHash-64 + Sparse Cosine), SSE stream teeing, MCP firewalls, prompt-injection WAF, outbound PII/secret redaction, AST supply-chain analysis (SARIF 2.1.0).
+- **Languages & Runtimes**: Rust (Tokio, Axum, DashMap, Tree-sitter), Go (`pgx`, `net/http`, zero-alloc concurrency), Python (FastAPI, SQLAlchemy 2.0, raw `asyncpg`), Elixir / OTP (BEAM internals, ETS, `mix release`), TypeScript / React.
+- **Infrastructure, Cloud & Data**: AWS (VPC, EKS, RDS, S3, IAM, Terraform), Kubernetes / Helm, Rancher (Fleet, RKE2/k3s), Ansible, Nginx, Docker, Jenkins / Bamboo / GitHub Actions, Git & Mercurial (`hg`), PostgreSQL (`SKIP LOCKED`, PgBouncer), MySQL 8.0 (InnoDB, GTID), ClickHouse, Redis Pub/Sub, Prometheus.
+- **AI, Auth & Security**: L1/L2 semantic caching (SHA-256 + SimHash-64 + Sparse Cosine), MCP firewalls, prompt-injection WAF, AD/LDAPS, SAML 2.0 (XXE/XSW defense), Kerberos SPNEGO, AST supply-chain analysis (SARIF 2.1.0).
 
 ---
 
@@ -35,10 +35,14 @@ Staff-level Systems & AI Infrastructure Engineer specializing in **Rust (`#![for
 - **`llm-cache-edge` `v0.1.0`**: Sub-millisecond L1 (**178 ns**) / L2 SimHash (**1.72 µs** @ 1k) semantic proxy at **4.64M tokens/s** with Criterion microbenchmarks.
 - **`tensor-gateway-rs`**: Orca-style continuous batching, PagedAttention 16-token block allocator with CoW sharing, and Radix prefix caching (`9,400+ tok/s`, `P50 TTFT: 2.24ms`).
 
-### **Go High-Concurrency Infra (`go-outbox-dispatcher`, `go-sse-gateway`)** · Go, PostgreSQL
-- **`go-outbox-dispatcher`**: Transactional webhook outbox worker using `pgx` `FOR UPDATE SKIP LOCKED`, per-host circuit breakers, exponential backoff, and Prometheus metrics.
-- **`go-sse-gateway`**: Zero-alloc SSE/HTTP reverse proxy with 64-shard token-bucket rate limiting and atomic upstream failover.
+### **BEAM, Cloud Infra, Enterprise SSO & DBA (`beam-pulse`, `forge-platform-infra`, `gatekeeper-sso`, `db-warden`)**
+- **`beam-pulse`** (Elixir / OTP): Fault-tolerant event router & lock-free ETS rate limiter (`DynamicSupervisor`, zero-copy `ProcBin` refc diagnostics, ERTS scheduler/reduction `/metrics`, `mix release` in Alpine/K8s, **89,497 events/s**).
+- **`forge-platform-infra`** (Terraform AWS, Ansible, Helm/K8s, Rancher Fleet/RKE2, Nginx, Jenkins/Bamboo): End-to-end IaC deploying VPC/EKS/RDS/S3, hardened Linux/Nginx/k3s nodes, PostgreSQL/MySQL StatefulSets, and multi-stage CI/CD pipelines.
+- **`gatekeeper-sso`, `db-warden` & `vcs-drift`**: Zero-Trust Nginx `auth_request` bridge (RFC 4511 AD/LDAPS, XSW-hardened SAML 2.0, Kerberos SPNEGO), PostgreSQL/MySQL lock-tree forensics & AES-256-GCM S3 restore drills, and `hg ↔ git` mirror auditor.
 
+### **Go & Python High-Concurrency Backends (`go-outbox-dispatcher`, `go-sse-gateway`, `optiforge`)** · Go, Python, PostgreSQL
+- **`go-outbox-dispatcher` & `go-sse-gateway`**: Transactional webhook outbox worker using `pgx` `FOR UPDATE SKIP LOCKED` + per-host circuit breakers; zero-alloc SSE reverse proxy with 64-shard token-bucket rate limiting and atomic upstream failover.
+- **`optiforge` & `market-columnar-engine`**: Enterprise FastAPI/PostgreSQL 16/Redis Pub/Sub planning platform (78 automated tests) and raw `asyncpg` + ClickHouse ingestion pipeline (**1.56M ord/s**).
 ---
 
 ## UPSTREAM OPEN-SOURCE CONTRIBUTIONS

@@ -122,21 +122,24 @@
     <h2>КЛЮЧЕВОЙ СТЕК</h2>
     <ul>
       <li>
-        <strong>Языки и рантаймы</strong>: Rust (Tokio, Axum, DashMap, Soroban
-        SDK, Tree-sitter), Go (<code>pgx</code>, <code>net/http</code>,
-        zero-alloc), Python (FastAPI, <code>asyncpg</code>, ClickHouse),
-        TypeScript / Node.js / React.
+        <strong>Языки и рантаймы</strong>: Rust (Tokio, Axum, DashMap,
+        Tree-sitter), Go (<code>pgx</code>, <code>net/http</code>, zero-alloc),
+        Python (FastAPI, SQLAlchemy 2.0, <code>asyncpg</code>), Elixir/OTP
+        (BEAM, ETS, <code>DynamicSupervisor</code>, <code>mix release</code>),
+        TypeScript / React.
       </li>
       <li>
-        <strong>Хранилища и брокеры</strong>: PostgreSQL (<code
-          >FOR UPDATE SKIP LOCKED</code
-        >, Haversine SQL), ClickHouse (<code>ReplacingMergeTree</code>,
-        <code>SummingMergeTree</code>), SQLite, WebSockets / SSE.
+        <strong>Хранилища, брокеры и SSO</strong>: PostgreSQL (<code
+          >SKIP LOCKED</code
+        >, <code>pg_stat_statements</code>, PgBouncer), MySQL 8.0 (InnoDB,
+        GTID), ClickHouse (<code>ReplacingMergeTree</code>), Redis Pub/Sub,
+        Active Directory / LDAPS, SAML 2.0, Kerberos SPNEGO.
       </li>
       <li>
-        <strong>Инфраструктура и AppSec</strong>: Docker (distroless
-        multi-stage), GitHub Actions CI/CD, Prometheus, WAF/SSRF/PII защита
-        (152-ФЗ), анализ цепочек поставок (AST + SARIF 2.1.0).
+        <strong>Инфраструктура, Cloud и AppSec</strong>: Linux, AWS (VPC, EKS,
+        RDS, S3, IAM, Terraform), Kubernetes / Helm, Rancher (Fleet, RKE2/k3s),
+        Ansible, Nginx, Docker, Jenkins / Bamboo / GitHub Actions, Git &amp;
+        Mercurial (<code>hg</code>), Prometheus, AST/SARIF 2.1.0.
       </li>
     </ul>
 
@@ -166,10 +169,48 @@
         reverse proxy с 64-шардовым rate limiter и failover апстримов.
       </li>
       <li>
-        <strong><code>geo-dmp-engine</code></strong>
-        <em>(Python, FastAPI, asyncpg, PostgreSQL)</em>: Гео-аудиторная
-        OOH/Indoor аналитика (OTS, Reach, Frequency) на Haversine SQL (CI с
-        PostgreSQL 16).
+        <strong><code>geo-dmp-engine</code></strong> &amp;
+        <strong><code>optiforge</code></strong>
+        <em>(Python, FastAPI, asyncpg, PostgreSQL 16, Redis Pub/Sub)</em>:
+        OOH/Indoor гео-аналитика (Haversine SQL) и enterprise EPM/APS-платформа
+        (SQL/REST/1С интеграции, Redis Pub/Sub, S3, Prometheus, 78 автотестов).
+      </li>
+      <li>
+        <strong><code>beam-pulse</code></strong>
+        <em>(Elixir, OTP, BEAM)</em>: Отказоустойчивый роутер событий и
+        lock-free ETS rate limiter (<code>DynamicSupervisor</code>, zero-copy
+        <code>ProcBin</code> refc-диагностика, ERTS schedulers/reductions
+        <code>/metrics</code>, <code>mix release</code>,
+        <strong>89,497 events/s</strong>).
+      </li>
+    </ul>
+
+    <h3>
+      <strong>2. Облачная инфраструктура, K8s / Rancher, SSO и DBA</strong>
+    </h3>
+    <ul>
+      <li>
+        <strong><code>forge-platform-infra</code></strong>
+        <em
+          >(AWS Terraform, Ansible, Helm/K8s, Rancher Fleet/RKE2, Nginx,
+          Jenkins/Bamboo)</em
+        >: Полный IaC-стек (VPC, EKS, RDS Postgres/MySQL, S3), Ansible-роли
+        (hardening, Docker, Nginx edge SSE, k3s), Helm StatefulSets/HPA/NetPol,
+        Jenkins Shared Library и Bamboo specs.
+      </li>
+      <li>
+        <strong><code>gatekeeper-sso</code></strong>
+        <em>(Python, FastAPI, LDAPS, SAML 2.0, Kerberos SPNEGO)</em>: Zero-Trust
+        auth-мост для Nginx <code>auth_request</code> — RFC 4511 BER
+        LDAP/AD-клиент (<code>memberOf</code> → RBAC), SAML 2.0 с защитой от
+        XXE/XSW/replay и валидация Kerberos <code>Negotiate</code>.
+      </li>
+      <li>
+        <strong><code>db-warden</code></strong> &amp;
+        <strong><code>vcs-drift</code></strong
+        >: DBA-диагностика блокировок и бэкапов PostgreSQL/MySQL 8.0
+        (AES-256-GCM в S3 + verify-restore прогон) и аудитор зеркал/истории
+        <code>Mercurial (hg) ↔ Git</code>.
       </li>
     </ul>
 
